@@ -1,25 +1,56 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import Counter from './components/Counter';
+import ListView from './components/ListView';
 import './App.css';
 
-function App() {
+const App = () => {
+  const [counter, setCounter] = useState(0);
+  const [numbers, setNumbers] = useState([]);
+  const [sortOrder, setSortOrder] = useState('asc');
+
+  const addNumber = (number) => {
+    if (!numbers.includes(number)) { 
+      const newNumbers = [...numbers, number];
+      const sortedNumbers = sortOrder === 'asc' 
+        ? newNumbers.sort((a, b) => a - b)
+        : newNumbers.sort((a, b) => b - a);
+      setNumbers(sortedNumbers);
+    }
+  };
+
+  const toggleSort = () => {
+    const newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+    setSortOrder(newSortOrder);
+    
+    const sortedNumbers = newSortOrder === 'asc'
+      ? [...numbers].sort((a, b) => a - b)
+      : [...numbers].sort((a, b) => b - a);
+    
+    setNumbers(sortedNumbers);
+  };
+
+  const resetList = () => {
+    setNumbers([]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <h1 id="d">Counter & List App</h1>
+      
+      <Counter 
+        counter={counter}
+        setCounter={setCounter}
+        onAdd={addNumber}
+      />
+      
+      <ListView 
+        numbers={numbers}
+        sortOrder={sortOrder}
+        onSort={toggleSort}
+        onReset={resetList}
+      />
     </div>
   );
-}
+};
 
 export default App;

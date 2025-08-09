@@ -1,38 +1,134 @@
-.App {
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.counter-container {
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
   text-align: center;
+  background-color: #f9f9f9;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.counter-disp{
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+}
+
+.counter-display {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.counter-buttons button {
+  margin: 24px 50px;
+  font-size: 20px;
+  border: solid;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 50px;
+  width: 50px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background-color: rgb(255, 255, 255);
+  border-color: #59acff;
+  color: #59acff;
+}
+
+
+.add-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  background-color: #2196F3;
   color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
 }
 
-.App-link {
-  color: #61dafb;
+.add-button:disabled {
+  background-color: #363636;
+  cursor: not-allowed;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.list-container {
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.list-sort{
+  padding: 8px 16px;
+  margin-left: 10px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #ffffff;
+  background-color: #59acff;
+}
+
+.list-reset{
+  padding: 8px 16px;
+  margin-left: 10px;
+  font-size: 14px;
+  border: solid;
+  background-color:rgb(255, 255, 255) ;
+  border-radius: 5px;
+  border-color: #ff1100;
+  cursor: pointer;
+  color: #ff0000;
+  
+}
+
+.list-count{
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #e0f1ff;
+  color: #1489fe;
+  font-size: 15px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+.numbers-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.number-item {
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: white;
+  font-size: 18px;
+}
+
+#d{
+  display: flex;
+  justify-content: center;
 }
