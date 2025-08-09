@@ -30,6 +30,12 @@ const ListView=({numbers,sortOrder,onSort,onReset})=>{
         )}
         <div className='list-count'>
            Total Numbers: {numbers.length}
+           {numbers.length > 1 && (
+            <div className="summary">
+            <div>Largest: {Math.max(...numbers)}</div>
+            <div>Smallest: {Math.min(...numbers)}</div>
+            </div>
+)}
         </div>
         </div>
     );
